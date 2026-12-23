@@ -24,3 +24,101 @@ model Post {
   createdAt DateTime           @default(now()) @onCreate(now())
   updatedAt temporal.UpdatedAt
 }
+
+model NightlyRun {
+ id String @id
+ project String
+ status String
+ start DateTime
+ deadline DateTime
+ nextTick DateTime
+ finished DateTime?
+ settings String
+ owner String?
+ fence Int
+ lease DateTime?
+ activeMs Int
+ idleMs Int
+}
+
+model MigrationJob {
+ id String @id
+ night String
+ candidateId String
+ head String
+ stage String
+ supersededBy String?
+ outcome String?
+}
+
+model MigrationCandidate {
+ id String @id
+ manifest String
+ source String
+}
+
+model WorkflowRun {
+ id String @id
+ night String
+ kind String
+ status String
+ input String
+ fingerprint String
+ owner String?
+ fence Int
+ lease DateTime?
+ generation Int
+ attempts Int
+ modelCalls Int
+ toolCalls Int
+ result String?
+}
+
+model WorkflowCheckpoint {
+ id String @id
+ logical String
+ generation Int
+ omega String
+ record String
+ checksum String
+ created DateTime
+ fence Int
+}
+
+model ActionJournal {
+ id String @id
+ logical String
+ operation String
+ status String
+ owner String
+ fence Int
+ attempts Int
+ result String?
+ checksum String?
+ updated DateTime
+}
+
+model Experiment {
+ id String @id
+ logical String
+ requirement String
+ status String
+ result String?
+ checksum String?
+}
+
+model RunEvent {
+ id String @id
+ night String
+ logical String
+ created DateTime
+ kind String
+ details String
+}
+
+model MorningReport {
+ id String @id
+ content String
+ markdown String
+ checksum String
+}

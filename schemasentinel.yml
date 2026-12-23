@@ -1,0 +1,45 @@
+version: 1
+omega:
+  workflowVersion: migration-v1
+  maxConcurrentMigrations: 2
+  maxConcurrentExperiments: 2
+  maxAgentTurns: 6
+  maxAgentOutputBytes: 16000
+  maxInfraAttempts: 3
+  maxInvalidOutputAttempts: 2
+  maxModelCalls: 14
+  maxOutputTokens: 2048
+  modelTimeoutMs: 45000
+  maxToolCalls: 32
+  maxExperiments: 40
+  leaseTimeoutMs: 60000
+  heartbeatIntervalMs: 10000
+nightShift:
+  durationHours: 6
+  discoveryIntervalMinutes: 15
+  timezone: Asia/Kolkata
+  drainTimeoutMs: 300000
+repository:
+  owner: DeeptanshuDas
+  name: SchemaSentinel
+  baseBranch: main
+  migrationRoots: [prisma/migrations, src/prisma/migrations]
+  schemaPaths: [prisma/schema.prisma, src/prisma/contract.prisma]
+  querySurfaces: ["src/**/*.ts", "src/**/*.tsx", "src/**/*.sql"]
+analysis:
+  includeDrafts: true
+  maxPullRequests: 30
+  maxFilesPerCandidate: 250
+  maxSqlFileBytes: 1048576
+  maxSourceFiles: 80
+  postgresMajorVersion: 17
+  applicationSchemas: [public]
+  queryTimeoutMs: 15000
+  allowSchemaPreflight: true
+policy:
+  version: "1"
+  deploymentOrder: database-first
+  requireHumanApprovalForDestructiveChanges: true
+  allowProductionConnections: false
+  seed: 42
+  datasetSize: 1000

@@ -7,6 +7,7 @@
     "@types/bun": "latest",
     "@types/dockerode": "^4.0.2",
     "@types/node": "^26.6.12",
+    "embedded-postgres": "18.7.0-beta.19",
     "prisma": "8.0.0-rc.45",
     "tsx": "^4.23.16",
     "vitest": "^5.1.2"
@@ -15,9 +16,11 @@
     "typescript": "^7.1.2"
   },
   "dependencies": {
-    "@future-agi/omega-core": "^1.9.0",
-    "@future-agi/omega-memory": "^1.9.0",
-    "@future-agi/omega-sdk": "^1.9.0",
+    "@electric-sql/pglite": "0.4.3",
+    "@future-agi/omega-core": "1.9.0",
+    "@future-agi/omega-memory": "1.9.0",
+    "@future-agi/omega-sdk": "1.9.0",
+    "@octokit/rest": "22.0.1",
     "@prisma/orm-family-sql": "8.0.0-rc.29",
     "@prisma/orm-framework": "8.0.0-rc.29",
     "@prisma/orm-postgres": "8.0.0-rc.29",
@@ -25,10 +28,35 @@
     "@prisma/orm-toolchain": "8.0.0-rc.29",
     "@types/pg": "^8.23.1",
     "dotenv": "^18.0.10",
+    "hono": "5.0.5",
+    "libpg-query": "17.8.3",
     "pg": "^8.23.1",
-    "temporal-polyfill": "^1.0.8"
+    "pgsql-deparser": "17.19.1",
+    "pino": "10.4.0",
+    "temporal-polyfill": "^1.0.8",
+    "typescript-ast": "npm:typescript@5.9.3",
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
   },
   "scripts": {
-    "contract:emit": "prisma contract emit"
+    "ops:start": "node src/scripts/operations.ts start",
+    "ops:stop": "node src/scripts/operations.ts stop",
+    "omega:smoke": "node src/scripts/orchestration.ts smoke",
+    "worker:start": "node src/scripts/orchestration.ts worker",
+    "nightshift:start": "node src/scripts/orchestration.ts start",
+    "nightshift:status": "node src/scripts/orchestration.ts status",
+    "nightshift:resume": "node src/scripts/orchestration.ts resume",
+    "nightshift:report": "node src/scripts/orchestration.ts report",
+    "omega:crash-test": "node tests/crash-recovery/run.ts",
+    "omega:test": "vitest run tests/omega",
+    "contract:emit": "prisma contract emit",
+    "migration:discover": "node src/scripts/migration-analysis.ts discover",
+    "migration:analyze": "node src/scripts/migration-analysis.ts analyze",
+    "migration:fixture": "node tests/fixtures/create.ts",
+    "migration:api": "bun src/scripts/api.ts",
+    "migration:test": "vitest run",
+    "migration:unit": "vitest run tests/unit",
+    "migration:integration": "vitest run tests/integration",
+    "typecheck": "node node_modules/typescript/bin/tsc --noEmit"
   }
 }
